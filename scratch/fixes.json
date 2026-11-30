@@ -1,0 +1,434 @@
+[
+ {
+  "id": "negombo-lagoon-muthurajawela",
+  "from": [
+   79.865,
+   7.15
+  ],
+  "to": [
+   79.8669,
+   7.1505
+  ],
+  "moveKm": 0.2
+ },
+ {
+  "id": "hamilton-canal",
+  "from": [
+   79.845,
+   7.195
+  ],
+  "to": [
+   79.8431,
+   7.1955
+  ],
+  "moveKm": 0.2
+ },
+ {
+  "id": "calido-beach",
+  "from": [
+   79.955,
+   6.575
+  ],
+  "to": [
+   79.9578,
+   6.5778
+  ],
+  "moveKm": 0.4
+ },
+ {
+  "id": "victoria-dam-reservoir",
+  "from": [
+   80.79,
+   7.235
+  ],
+  "to": [
+   80.7919,
+   7.2355
+  ],
+  "moveKm": 0.2
+ },
+ {
+  "id": "wasgamuwa-national-park",
+  "from": [
+   80.83,
+   7.69
+  ],
+  "to": [
+   80.8409,
+   7.6849
+  ],
+  "moveKm": 1.3
+ },
+ {
+  "id": "galle-lighthouse",
+  "from": [
+   80.2182,
+   6.0234
+  ],
+  "to": [
+   80.2166,
+   6.0245
+  ],
+  "moveKm": 0.2
+ },
+ {
+  "id": "japanese-peace-pagoda",
+  "from": [
+   80.237,
+   6.0215
+  ],
+  "to": [
+   80.2398,
+   6.0187
+  ],
+  "moveKm": 0.4
+ },
+ {
+  "id": "hikkaduwa-coral-reef-turtle-beach",
+  "from": [
+   80.0985,
+   6.137
+  ],
+  "to": [
+   80.1004,
+   6.1375
+  ],
+  "moveKm": 0.2
+ },
+ {
+  "id": "coconut-tree-hill-mirissa",
+  "from": [
+   80.4655,
+   5.937
+  ],
+  "to": [
+   80.4683,
+   5.9398
+  ],
+  "moveKm": 0.4
+ },
+ {
+  "id": "secret-beach-mirissa",
+  "from": [
+   80.444,
+   5.947
+  ],
+  "to": [
+   80.4459,
+   5.9465
+  ],
+  "moveKm": 0.2
+ },
+ {
+  "id": "ussangoda-national-park",
+  "from": [
+   80.94,
+   6.055
+  ],
+  "to": [
+   80.9343,
+   6.0763
+  ],
+  "moveKm": 2.4
+ },
+ {
+  "id": "silent-beach-tangalle",
+  "from": [
+   80.799,
+   6.014
+  ],
+  "to": [
+   80.7929,
+   6.0191
+  ],
+  "moveKm": 0.9
+ },
+ {
+  "id": "goyambokka-beach",
+  "from": [
+   80.814,
+   6.012
+  ],
+  "to": [
+   80.7993,
+   6.0223
+  ],
+  "moveKm": 2
+ },
+ {
+  "id": "rekawa-turtle-watch",
+  "from": [
+   80.835,
+   6.033
+  ],
+  "to": [
+   80.836,
+   6.045
+  ],
+  "moveKm": 1.3
+ },
+ {
+  "id": "buduruwagala-rock-carvings",
+  "from": [
+   81.075,
+   6.728
+  ],
+  "to": [
+   81.0796,
+   6.7319
+  ],
+  "moveKm": 0.7
+ },
+ {
+  "id": "gal-oya-national-park",
+  "from": [
+   81.2,
+   7.05
+  ],
+  "to": [
+   81.219,
+   7.0829
+  ],
+  "moveKm": 4.2
+ },
+ {
+  "id": "udawalawe-national-park",
+  "from": [
+   80.85,
+   6.44
+  ],
+  "to": [
+   80.8406,
+   6.4366
+  ],
+  "moveKm": 1.1
+ },
+ {
+  "id": "elephant-transit-home-udawalawe",
+  "from": [
+   80.9,
+   6.435
+  ],
+  "to": [
+   80.842,
+   6.435
+  ],
+  "moveKm": 6.4
+ },
+ {
+  "id": "belilena-cave",
+  "from": [
+   80.44,
+   6.995
+  ],
+  "to": [
+   80.4428,
+   6.9978
+  ],
+  "moveKm": 0.4
+ },
+ {
+  "id": "kalpitiya-peninsula-kitesurfing",
+  "from": [
+   79.765,
+   8.14
+  ],
+  "to": [
+   79.7408,
+   8.154
+  ],
+  "moveKm": 3.1
+ },
+ {
+  "id": "kalpitiya-dolphin-watching",
+  "from": [
+   79.76,
+   8.2
+  ],
+  "to": [
+   79.7453,
+   8.1897
+  ],
+  "moveKm": 2
+ },
+ {
+  "id": "kalpitiya-dutch-fort",
+  "from": [
+   79.769,
+   8.233
+  ],
+  "to": [
+   79.7671,
+   8.2335
+  ],
+  "moveKm": 0.2
+ },
+ {
+  "id": "st-annes-shrine-thalawila",
+  "from": [
+   79.8,
+   7.98
+  ],
+  "to": [
+   79.7972,
+   7.9772
+  ],
+  "moveKm": 0.4
+ },
+ {
+  "id": "thirukoneswaram-temple",
+  "from": [
+   81.238,
+   8.582
+  ],
+  "to": [
+   81.2354,
+   8.5789
+  ],
+  "moveKm": 0.4
+ },
+ {
+  "id": "marble-beach",
+  "from": [
+   81.229,
+   8.518
+  ],
+  "to": [
+   81.2274,
+   8.5359
+  ],
+  "moveKm": 2
+ },
+ {
+  "id": "kallady-beach-bridge",
+  "from": [
+   81.714,
+   7.729
+  ],
+  "to": [
+   81.7121,
+   7.7295
+  ],
+  "moveKm": 0.2
+ },
+ {
+  "id": "whiskey-pottuvil-point",
+  "from": [
+   81.846,
+   6.883
+  ],
+  "to": [
+   81.8441,
+   6.8835
+  ],
+  "moveKm": 0.2
+ },
+ {
+  "id": "nagadeepa-purana-viharaya",
+  "from": [
+   79.797,
+   9.605
+  ],
+  "to": [
+   79.8067,
+   9.6024
+  ],
+  "moveKm": 1.1
+ },
+ {
+  "id": "nainativu-nagapooshani-amman-kovil",
+  "from": [
+   79.804,
+   9.601
+  ],
+  "to": [
+   79.8059,
+   9.6015
+  ],
+  "moveKm": 0.2
+ },
+ {
+  "id": "keerimalai-hot-springs",
+  "from": [
+   80.005,
+   9.815
+  ],
+  "to": [
+   80.0058,
+   9.8132
+  ],
+  "moveKm": 0.2
+ },
+ {
+  "id": "pallimunai-baobab-tree",
+  "from": [
+   79.914,
+   8.974
+  ],
+  "to": [
+   79.9148,
+   8.9758
+  ],
+  "moveKm": 0.2
+ },
+ {
+  "id": "thiruketheeswaram-temple",
+  "from": [
+   79.91,
+   8.9617
+  ],
+  "to": [
+   79.9072,
+   8.9589
+  ],
+  "moveKm": 0.4
+ },
+ {
+  "id": "iranamadu-tank",
+  "from": [
+   80.48,
+   9.33
+  ],
+  "to": [
+   80.4776,
+   9.3438
+  ],
+  "moveKm": 1.6
+ },
+ {
+  "id": "chundikkulam-national-park",
+  "from": [
+   80.46,
+   9.54
+  ],
+  "to": [
+   80.4572,
+   9.5372
+  ],
+  "moveKm": 0.4
+ },
+ {
+  "id": "nayaru-beach-lagoon",
+  "from": [
+   80.96,
+   9.15
+  ],
+  "to": [
+   80.8961,
+   9.1053
+  ],
+  "moveKm": 8.7
+ },
+ {
+  "id": "kokkilai-bird-sanctuary",
+  "from": [
+   81.03,
+   8.94
+  ],
+  "to": [
+   80.9579,
+   8.9905
+  ],
+  "moveKm": 9.8
+ }
+]

@@ -1,0 +1,75 @@
+port-city-colombo | Port City Beach Park & Marina Promenade (Colombo) -> public/images/destinations/port-city-colombo/
+bellanwila-rajamaha-viharaya | Bellanwila Rajamaha Viharaya (Colombo) -> public/images/destinations/bellanwila-rajamaha-viharaya/
+attanagalla-raja-maha-viharaya | Attanagalla Raja Maha Viharaya (Gampaha) -> public/images/destinations/attanagalla-raja-maha-viharaya/
+pilikuttuwa-raja-maha-viharaya | Pilikuttuwa Raja Maha Viharaya (Gampaha) -> public/images/destinations/pilikuttuwa-raja-maha-viharaya/
+guruge-nature-park | Guruge Nature Park (Gampaha) -> public/images/destinations/guruge-nature-park/
+madu-river-boat-safari | Madu River Boat Safari (Kalutara) -> public/images/destinations/madu-river-boat-safari/
+lunuganga-estate | Lunuganga Estate Bentota (Kalutara) -> public/images/destinations/lunuganga-estate/
+brief-garden-beruwala | Brief Garden Beruwala (Kalutara) -> public/images/destinations/brief-garden-beruwala/
+kande-viharaya-aluthgama | Kande Viharaya Aluthgama (Kalutara) -> public/images/destinations/kande-viharaya-aluthgama/
+fa-hien-lena-pahiyangala | Fa Hien Lena Pahiyangala Cave (Kalutara) -> public/images/destinations/fa-hien-lena-pahiyangala/
+calido-beach | Calido Beach (Kalutara) -> public/images/destinations/calido-beach/
+thudugala-ella | Thudugala Ella Waterfall (Kalutara) -> public/images/destinations/thudugala-ella/
+bahirawakanda-buddha-statue | Bahirawakanda Vihara Buddha Statue (Kandy) -> public/images/destinations/bahirawakanda-buddha-statue/
+moon-plains-sandathenna | Moon Plains Sandathenna (Nuwara Eliya) -> public/images/destinations/moon-plains-sandathenna/
+labookellie-pedro-tea-estate | Damro Labookellie & Pedro Tea Estate (Nuwara Eliya) -> public/images/destinations/labookellie-pedro-tea-estate/
+japanese-peace-pagoda | Japanese Peace Pagoda Rumassala (Galle) -> public/images/destinations/japanese-peace-pagoda/
+jungle-beach-rumassala | Jungle Beach Rumassala (Galle) -> public/images/destinations/jungle-beach-rumassala/
+hikkaduwa-coral-reef-turtle-beach | Hikkaduwa Coral Reef & Turtle Beach (Galle) -> public/images/destinations/hikkaduwa-coral-reef-turtle-beach/
+kanneliya-rainforest | Kanneliya Rainforest (Galle) -> public/images/destinations/kanneliya-rainforest/
+sea-turtle-hatchery-habaraduwa | Sea Turtle Hatchery Habaraduwa (Galle) -> public/images/destinations/sea-turtle-hatchery-habaraduwa/
+parrot-rock-mirissa | Parrot Rock Mirissa (Matara) -> public/images/destinations/parrot-rock-mirissa/
+polhena-beach | Polhena Beach (Matara) -> public/images/destinations/polhena-beach/
+hiriketiya-bay-dikwella | Hiriketiya Bay Dikwella (Matara) -> public/images/destinations/hiriketiya-bay-dikwella/
+weherahena-poorwarama-temple | Weherahena Poorwarama Temple (Matara) -> public/images/destinations/weherahena-poorwarama-temple/
+goyambokka-beach | Goyambokka Beach (Hambantota) -> public/images/destinations/goyambokka-beach/
+silent-beach-tangalle | Silent Beach Tangalle (Hambantota) -> public/images/destinations/silent-beach-tangalle/
+rekawa-turtle-watch | Rekawa Turtle Watch (Hambantota) -> public/images/destinations/rekawa-turtle-watch/
+hummanaya-blowhole | Hummanaya Blowhole (Hambantota) -> public/images/destinations/hummanaya-blowhole/
+mirijjawila-botanical-garden | Mirijjawila Botanical Garden (Hambantota) -> public/images/destinations/mirijjawila-botanical-garden/
+liptons-seat-haputale | Lipton's Seat Haputale (Badulla) -> public/images/destinations/liptons-seat-haputale/
+demodara-loop | Demodara Loop Railway Station (Badulla) -> public/images/destinations/demodara-loop/
+narangala-mountain | Narangala Mountain (Badulla) -> public/images/destinations/narangala-mountain/
+buduruwagala-rock-carvings | Buduruwagala Rock Carvings (Monaragala) -> public/images/destinations/buduruwagala-rock-carvings/
+maligawila-buddha-statue | Maligawila Buddha Statue (Monaragala) -> public/images/destinations/maligawila-buddha-statue/
+yudaganawa-stupa | Yudaganawa Stupa (Monaragala) -> public/images/destinations/yudaganawa-stupa/
+nilgala-forest-reserve | Nilgala Forest Reserve (Monaragala) -> public/images/destinations/nilgala-forest-reserve/
+bakers-bend-belihuloya | Baker's Bend Belihuloya (Ratnapura) -> public/images/destinations/bakers-bend-belihuloya/
+kitulgala-white-water-rafting | Kitulgala White-Water Rafting (Kegalle) -> public/images/destinations/kitulgala-white-water-rafting/
+belilena-cave | Belilena Cave (Kegalle) -> public/images/destinations/belilena-cave/
+bible-rock-bathalegala | Bible Rock Bathalegala (Kegalle) -> public/images/destinations/bible-rock-bathalegala/
+saradiel-village-uthuwankanda | Saradiel Village Uthuwankanda (Kegalle) -> public/images/destinations/saradiel-village-uthuwankanda/
+devanagala-rock-temple | Devanagala Rock Temple (Kegalle) -> public/images/destinations/devanagala-rock-temple/
+ethagala-elephant-rock | Ethagala Elephant Rock (Kurunegala) -> public/images/destinations/ethagala-elephant-rock/
+arankele-forest-monastery | Arankele Forest Monastery (Kurunegala) -> public/images/destinations/arankele-forest-monastery/
+padeniya-raja-maha-viharaya | Padeniya Raja Maha Viharaya (Kurunegala) -> public/images/destinations/padeniya-raja-maha-viharaya/
+bathalagoda-tank | Bathalagoda Tank (Kurunegala) -> public/images/destinations/bathalagoda-tank/
+dambadeniya-ancient-kingdom | Dambadeniya Ancient Kingdom (Kurunegala) -> public/images/destinations/dambadeniya-ancient-kingdom/
+kalpitiya-dolphin-watching | Kalpitiya Dolphin Watching (Puttalam) -> public/images/destinations/kalpitiya-dolphin-watching/
+kalpitiya-peninsula-kitesurfing | Kalpitiya Peninsula & Kitesurfing Lagoon (Puttalam) -> public/images/destinations/kalpitiya-peninsula-kitesurfing/
+munneswaram-temple | Munneswaram Temple (Puttalam) -> public/images/destinations/munneswaram-temple/
+st-annes-shrine-thalawila | St. Anne's National Shrine Thalawila (Puttalam) -> public/images/destinations/st-annes-shrine-thalawila/
+anawilundawa-bird-sanctuary | Anawilundawa Bird Sanctuary (Puttalam) -> public/images/destinations/anawilundawa-bird-sanctuary/
+ritigala-forest-monastery | Ritigala Forest Monastery (Anuradhapura) -> public/images/destinations/ritigala-forest-monastery/
+tissa-wewa-kala-wewa | Tissa Wewa & Kala Wewa (Anuradhapura) -> public/images/destinations/tissa-wewa-kala-wewa/
+somawathiya-chaithya | Somawathiya Chaithya & National Park (Polonnaruwa) -> public/images/destinations/somawathiya-chaithya/
+thirukoneswaram-temple | Thirukoneswaram Temple & Swami Rock (Trincomalee) -> public/images/destinations/thirukoneswaram-temple/
+uppuveli-beach | Uppuveli Beach (Trincomalee) -> public/images/destinations/uppuveli-beach/
+kanniya-hot-springs | Kanniya Hot Water Springs (Trincomalee) -> public/images/destinations/kanniya-hot-springs/
+elephant-rock-panama | Elephant Rock Panama (Ampara) -> public/images/destinations/elephant-rock-panama/
+whiskey-pottuvil-point | Whiskey Point & Pottuvil Point (Ampara) -> public/images/destinations/whiskey-pottuvil-point/
+buddhangala-forest-monastery | Buddhangala Forest Monastery (Ampara) -> public/images/destinations/buddhangala-forest-monastery/
+casuarina-beach-karainagar | Casuarina Beach Karainagar (Jaffna) -> public/images/destinations/casuarina-beach-karainagar/
+delft-island-neduntheevu | Delft Island Neduntheevu (Jaffna) -> public/images/destinations/delft-island-neduntheevu/
+nagadeepa-purana-viharaya | Nagadeepa Purana Viharaya (Jaffna) -> public/images/destinations/nagadeepa-purana-viharaya/
+keerimalai-hot-springs | Keerimalai Hot Springs (Jaffna) -> public/images/destinations/keerimalai-hot-springs/
+dambakola-patuna-sangamitta-viharaya | Dambakola Patuna Sangamitta Viharaya (Jaffna) -> public/images/destinations/dambakola-patuna-sangamitta-viharaya/
+charty-beach | Charty Beach (Jaffna) -> public/images/destinations/charty-beach/
+pallimunai-baobab-tree | Pallimunai Baobab Tree (Mannar) -> public/images/destinations/pallimunai-baobab-tree/
+adams-bridge-talaimannar | Adam's Bridge Talaimannar Sandbanks (Mannar) -> public/images/destinations/adams-bridge-talaimannar/
+thiruketheeswaram-temple | Thiruketheeswaram Temple (Mannar) -> public/images/destinations/thiruketheeswaram-temple/
+elephant-pass-war-memorial | Elephant Pass War Memorial (Kilinochchi) -> public/images/destinations/elephant-pass-war-memorial/
+nanthikadal-lagoon | Nanthikadal Lagoon (Mullaitivu) -> public/images/destinations/nanthikadal-lagoon/
+kokkilai-bird-sanctuary | Kokkilai Bird Sanctuary (Mullaitivu) -> public/images/destinations/kokkilai-bird-sanctuary/
+madukanda-viharaya | Madukanda Viharaya (Vavuniya) -> public/images/destinations/madukanda-viharaya/
+kurunthankulam-ancient-monastery | Kurunthankulam Ancient Monastery (Vavuniya) -> public/images/destinations/kurunthankulam-ancient-monastery/

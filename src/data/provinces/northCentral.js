@@ -1,0 +1,28 @@
+import { build, H, M, B, F, S, P } from "./_build.js";
+
+const anuradhapura = build("North Central", "Anuradhapura", [
+  ["jaya-sri-maha-bodhi", "Jaya Sri Maha Bodhi", 4.9, H, 80.3965, 8.3445, "Oldest documented tree in the world", "A sacred fig tree grown from a cutting of the tree under which the Buddha attained enlightenment, planted in 288 BCE and tended ever since.", "Year-round; Poson in June", { estimatedDuration: "1–2 hours" }],
+  ["ruwanwelisaya-stupa", "Ruwanwelisaya Stupa", 4.9, H, 80.3955, 8.3510, "Gleaming white stupa of King Dutugemunu", "A 2nd-century BCE stupa glowing white in the sun, ringed by elephants carved into its wall and visited daily by pilgrims.", "Year-round; Poson in June", { estimatedDuration: "1–2 hours" }],
+  ["mihintale", "Mihintale", 4.8, H, 80.5070, 8.3500, "Cradle of Buddhism in Sri Lanka", "The mountain where Buddhism was introduced to Sri Lanka, reached by 1,840 granite steps lined with frangipani trees.", "Year-round; Poson in June", { difficulty: "Moderate", estimatedDuration: "2–3 hours" }],
+  ["jetavanaramaya", "Jetavanaramaya", 4.8, H, 80.4040, 8.3510, "One of the tallest brick structures on earth", "A colossal 3rd-century stupa, once among the tallest buildings in the ancient world, built from over 90 million bricks.", "Year-round", { estimatedDuration: "1–2 hours" }],
+  ["abhayagiri-vihara", "Abhayagiri Vihara", 4.8, H, 80.3960, 8.3690, "Vast ancient monastery complex", "A sprawling ancient monastery with a huge stupa, moonstones and ruined monastic halls, once home to thousands of monks.", "Year-round", { estimatedDuration: "2 hours" }],
+  ["isurumuniya-rock-temple", "Isurumuniya Rock Temple", 4.7, H, 80.3990, 8.3330, "Temple with the famed Lovers carving", "A rock temple beside a lake, famed for the 'Isurumuniya Lovers' carving and a tiny museum of ancient sculptures.", "Year-round", { estimatedDuration: "1 hour" }],
+  ["kuttam-pokuna-twin-ponds", "Kuttam Pokuna Twin Ponds", 4.7, H, 80.4020, 8.3720, "Elegant ancient bathing pools", "Two ancient stone-lined bathing ponds with carved decoration, showing the skill of Anuradhapura-era engineers.", "Year-round", { estimatedDuration: "1 hour" }],
+  ["thuparamaya", "Thuparamaya", 4.8, H, 80.3978, 8.3490, "Sri Lanka's oldest stupa", "The first stupa built in Sri Lanka, said to enshrine the Buddha's collarbone, ringed by ancient stone pillars.", "Year-round", { estimatedDuration: "1 hour" }],
+  ["ritigala-forest-monastery", "Ritigala Forest Monastery", 4.7, H, 80.6600, 8.1000, "Mountain monastery in a nature reserve", "A remote monastery in a strict nature reserve, with stone paths, ancient pools and rare plants on the slopes.", "Year-round", { difficulty: "Moderate", estimatedDuration: "3 hours" }],
+  ["aukana-buddha-statue", "Aukana Buddha Statue", 4.8, H, 80.5720, 7.9970, "12-metre Buddha carved from granite", "A 5th-century standing Buddha carved from a single rock, with elegant robes, near the Kala Wewa reservoir.", "Year-round", { estimatedDuration: "1 hour" }],
+  ["tissa-wewa-kala-wewa", "Tissa Wewa & Kala Wewa", 4.7, P, 80.3910, 8.3290, "Ancient reservoirs at sunset", "Two historic irrigation reservoirs built by ancient kings, with peaceful shorelines and sunset views.", "Year-round", { estimatedDuration: "1–2 hours" }],
+]);
+
+const polonnaruwa = build("North Central", "Polonnaruwa", [
+  ["gal-vihara", "Gal Vihara", 4.9, H, 81.0015, 7.9703, "Four giant Buddhas carved from granite", "A group of four Buddha statues carved into a granite face in the 12th century, including a 14-metre reclining Buddha.", "Year-round", { estimatedDuration: "1 hour" }],
+  ["polonnaruwa-vatadage", "Polonnaruwa Vatadage", 4.8, H, 81.0016, 7.9573, "Circular relic house with carved stairways", "A circular stupa shrine with beautiful moonstones, guardstones and carved stairways, among Polonnaruwa's finest monuments.", "Year-round", { estimatedDuration: "1 hour" }],
+  ["royal-palace-parakramabahu", "Royal Palace of King Parakramabahu", 4.7, H, 80.9980, 7.9560, "Ruined seven-storey palace", "The towering brick walls of a once seven-storey palace, with a council chamber and royal bath nearby.", "Year-round", { estimatedDuration: "1–2 hours" }],
+  ["rankoth-vehera", "Rankoth Vehera", 4.8, H, 81.0030, 7.9640, "Giant stupa of the Polonnaruwa kingdom", "A 54-metre stupa, the largest in Polonnaruwa, built in the 12th century and standing proud among the ruins.", "Year-round", { estimatedDuration: "1 hour" }],
+  ["parakrama-samudra", "Parakrama Samudra", 4.7, P, 80.9900, 7.9400, "Vast medieval reservoir called a sea", "A huge irrigation reservoir built by King Parakramabahu, with a beautiful lakeside promenade, bird life and sunset views.", "Year-round", { estimatedDuration: "1–2 hours" }],
+  ["minneriya-national-park", "Minneriya National Park", 4.7, S, 80.9000, 8.0300, "The Gathering of wild elephants", "Home to the world's largest gathering of Asian elephants, with hundreds congregating around the reservoir in the dry season.", "July – October", { estimatedDuration: "Half day" }],
+  ["kaudulla-national-park", "Kaudulla National Park", 4.6, S, 80.9200, 8.1200, "Elephants gather at the tank", "A peaceful park around an ancient tank, with elephant herds gathering at the shores in the dry months.", "August – December", { estimatedDuration: "Half day" }],
+  ["somawathiya-chaithya", "Somawathiya Chaithya & National Park", 4.7, S, 81.1900, 8.1900, "Ancient stupa within a wildlife park", "A revered ancient stupa inside a national park on the Mahaweli river, with elephants and diverse birdlife.", "Year-round", { estimatedDuration: "Half day" }],
+]);
+
+export default [...anuradhapura, ...polonnaruwa];

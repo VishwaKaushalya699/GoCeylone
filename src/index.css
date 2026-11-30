@@ -1,0 +1,251 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+/* ─── Design tokens ─────────────────────────────────────────────────── */
+:root {
+  --bg-base:        #050d1a;
+  --bg-surface:     #0a1628;
+  --bg-elevated:    #0f1f36;
+
+  /* Glass morphism */
+  --glass-bg:       rgba(255, 255, 255, 0.04);
+  --glass-bg-hover: rgba(255, 255, 255, 0.07);
+  --glass-border:   rgba(255, 255, 255, 0.10);
+  --glass-shadow:   0 8px 32px rgba(0, 0, 0, 0.60);
+  --glass-blur:     16px;
+
+  /* Accent palette — warm Ceylon gold / teal */
+  --accent-gold:    #c9a84c;
+  --accent-gold-lt: #e8c97a;
+  --accent-teal:    #2dd4bf;
+  --accent-teal-lt: #5eead4;
+
+  /* Text */
+  --text-primary:   rgba(255, 255, 255, 0.92);
+  --text-secondary: rgba(255, 255, 255, 0.55);
+  --text-muted:     rgba(255, 255, 255, 0.30);
+
+  /* Radius */
+  --radius-sm:  8px;
+  --radius-md:  14px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+
+  /* Transitions */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast:   150ms;
+  --duration-normal: 280ms;
+  --duration-slow:   480ms;
+}
+
+/* ─── Reset / base ──────────────────────────────────────────────────── */
+/* Must live inside @layer base: unlayered rules would override every
+   Tailwind padding/margin utility (p-6, px-4, mb-3, space-y-*, ...). */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Glass utility ─────────────────────────────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-hover {
+  transition: background var(--duration-fast) var(--ease-smooth),
+              border-color var(--duration-fast) var(--ease-smooth);
+}
+.glass-hover:hover {
+  background: var(--glass-bg-hover);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(125, 211, 252, 0.3);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(125, 211, 252, 0.55); }
+
+.scrollbar-cyan::-webkit-scrollbar { width: 5px; height: 5px; }
+.scrollbar-cyan::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-cyan::-webkit-scrollbar-thumb {
+  background: rgba(125, 211, 252, 0.3);
+  border-radius: 999px;
+}
+.scrollbar-cyan::-webkit-scrollbar-thumb:hover { background: rgba(125, 211, 252, 0.55); }
+
+/* ─── MapLibre overrides ────────────────────────────────────────────── */
+.maplibregl-map {
+  font-family: inherit;
+}
+.maplibregl-ctrl-group {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow) !important;
+  border-radius: var(--radius-sm) !important;
+}
+.maplibregl-ctrl-group button {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+}
+.maplibregl-ctrl-group button:hover {
+  background: var(--glass-bg-hover) !important;
+}
+.maplibregl-ctrl-attrib {
+  background: rgba(5, 13, 26, 0.65) !important;
+  color: var(--text-muted) !important;
+  font-size: 10px !important;
+}
+.maplibregl-ctrl-attrib a { color: var(--text-secondary) !important; }
+
+/* ─── MapLibre popup resets ─────────────────────────────────────────── */
+.maplibregl-popup-content {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: var(--text-primary) !important;
+}
+.dest-tooltip .maplibregl-popup-content,
+.area-tooltip .maplibregl-popup-content,
+.pin-popup .maplibregl-popup-content {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.maplibregl-popup-tip {
+  display: none !important;
+}
+
+/* ─── Shared Futuristic Tinted-Blue Frosted Glass Theme ─────────────── */
+.futuristic-blue-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(29, 98, 196, 0.42) 0%,
+    rgba(10, 32, 74, 0.50) 50%,
+    rgba(14, 116, 194, 0.38) 100%
+  );
+  backdrop-filter: blur(28px) saturate(195%) brightness(1.06);
+  -webkit-backdrop-filter: blur(28px) saturate(195%) brightness(1.06);
+  border: 1px solid rgba(125, 211, 252, 0.52);
+  box-shadow:
+    0 20px 50px rgba(2, 8, 24, 0.65),
+    0 0 28px rgba(56, 189, 248, 0.24),
+    inset 0 1px 1px 0 rgba(224, 242, 254, 0.55),
+    inset 0 -1px 1px 0 rgba(56, 189, 248, 0.22);
+}
+
+.futuristic-blue-subcard {
+  background: linear-gradient(
+    135deg,
+    rgba(14, 116, 194, 0.16) 0%,
+    rgba(8, 28, 64, 0.36) 50%,
+    rgba(2, 132, 199, 0.14) 100%
+  );
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  box-shadow: 0 4px 16px rgba(2, 8, 24, 0.35), inset 0 1px 0 rgba(224, 242, 254, 0.18);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.futuristic-blue-subcard:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(14, 116, 194, 0.28) 0%,
+    rgba(8, 38, 88, 0.48) 50%,
+    rgba(56, 189, 248, 0.22) 100%
+  );
+  border-color: rgba(125, 211, 252, 0.45);
+  box-shadow:
+    0 8px 24px rgba(2, 8, 24, 0.5),
+    0 0 14px rgba(56, 189, 248, 0.22);
+}
+
+/* ─── Keyframe animations ───────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.0); }
+  50%       { box-shadow: 0 0 20px 4px rgba(201, 168, 76, 0.25); }
+}
+
+/* ─── Animation utility classes ─────────────────────────────────────── */
+.animate-fade-in      { animation: fadeIn      var(--duration-normal) var(--ease-smooth) both; }
+.animate-slide-left   { animation: slideInLeft  var(--duration-normal) var(--ease-smooth) both; }
+.animate-slide-right  { animation: slideInRight var(--duration-normal) var(--ease-smooth) both; }
+.animate-scale-in     { animation: scaleIn      var(--duration-normal) var(--ease-smooth) both; }
+.animate-pulse-glow   { animation: pulse-glow   2.4s ease-in-out infinite; }
+
+/* ─── GPS Radar Ripple Animation ───────────────────────────────────── */
+@keyframes gps-radar-ripple {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-gps-ring {
+  animation: gps-radar-ripple 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
