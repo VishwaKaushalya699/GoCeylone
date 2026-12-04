@@ -3,6 +3,7 @@ import { Route, Eye, EyeOff } from "lucide-react";
 import { destinations, provinces, provinceData, categories, geoNameToProvince, provinceToGeoName } from "../data/destinationsData.js";
 import { fetchRoundTripRoute } from "../utils/routing";
 import SriLankaMap from "./map/SriLankaMap";
+import MapErrorBoundary from "./map/MapErrorBoundary";
 import TopNav from "./ui/TopNav";
 import ExplorerPanel from "./ui/ExplorerPanel";
 import DestinationModal from "./explorer/DestinationModal";
@@ -344,31 +345,33 @@ export default function GoCeylon({
     <div className="relative w-full h-screen overflow-hidden bg-gray-950">
       {/* ── Full-viewport map ── */}
       <div className="absolute inset-0">
-        <SriLankaMap
-          cameraFocus={cameraFocus}
-          selectedProvince={selectedProvince ? (selectedProvince.endsWith(' Province') ? selectedProvince : (provinceToGeoName[selectedProvince] ?? `${selectedProvince} Province`)) : null}
-          selectedDistrict={selectedDistrict ? (selectedDistrict.endsWith(' District') ? selectedDistrict : `${selectedDistrict} District`) : null}
-          selectedDestination={selectedDestination}
-          hoveredProvince={hoveredProvince ? (hoveredProvince.endsWith(' Province') ? hoveredProvince : (provinceToGeoName[hoveredProvince] ?? `${hoveredProvince} Province`)) : null}
-          hoveredDistrict={hoveredDistrict ? (hoveredDistrict.endsWith(' District') ? hoveredDistrict : `${hoveredDistrict} District`) : null}
-          onProvinceClick={onProvinceClick}
-          onDistrictClick={onDistrictClick}
-          onDestinationClick={onDestinationClick}
-          onProvinceHover={(geoName) => setHoveredProvince(geoName ? (geoNameToProvince[geoName] ?? geoName.replace(/ Province$/, '')) : null)}
-          onDistrictHover={(geoName) => setHoveredDistrict(geoName ? geoName.replace(/ District$/, '') : null)}
-          tripRoute={tripRoute}
-          tripStops={tripStops}
-          userLocation={userLocation}
-          onUserLocationChange={setUserLocation}
-          fitRouteTrigger={fitRouteTrigger}
-          resetTrigger={resetTrigger}
-          isRouteVisible={isRouteVisible}
-          onToggleRouteVisibility={onToggleRouteVisibility}
-          basemapStyle={basemapStyle}
-          onBasemapStyleChange={setBasemapStyle}
-          filteredDestinations={filteredDestinations}
-          searchActive={searchQuery.trim().length > 0 || categoryFilter !== "All"}
-        />
+        <MapErrorBoundary>
+          <SriLankaMap
+            cameraFocus={cameraFocus}
+            selectedProvince={selectedProvince ? (selectedProvince.endsWith(' Province') ? selectedProvince : (provinceToGeoName[selectedProvince] ?? `${selectedProvince} Province`)) : null}
+            selectedDistrict={selectedDistrict ? (selectedDistrict.endsWith(' District') ? selectedDistrict : `${selectedDistrict} District`) : null}
+            selectedDestination={selectedDestination}
+            hoveredProvince={hoveredProvince ? (hoveredProvince.endsWith(' Province') ? hoveredProvince : (provinceToGeoName[hoveredProvince] ?? `${hoveredProvince} Province`)) : null}
+            hoveredDistrict={hoveredDistrict ? (hoveredDistrict.endsWith(' District') ? hoveredDistrict : `${hoveredDistrict} District`) : null}
+            onProvinceClick={onProvinceClick}
+            onDistrictClick={onDistrictClick}
+            onDestinationClick={onDestinationClick}
+            onProvinceHover={(geoName) => setHoveredProvince(geoName ? (geoNameToProvince[geoName] ?? geoName.replace(/ Province$/, '')) : null)}
+            onDistrictHover={(geoName) => setHoveredDistrict(geoName ? geoName.replace(/ District$/, '') : null)}
+            tripRoute={tripRoute}
+            tripStops={tripStops}
+            userLocation={userLocation}
+            onUserLocationChange={setUserLocation}
+            fitRouteTrigger={fitRouteTrigger}
+            resetTrigger={resetTrigger}
+            isRouteVisible={isRouteVisible}
+            onToggleRouteVisibility={onToggleRouteVisibility}
+            basemapStyle={basemapStyle}
+            onBasemapStyleChange={setBasemapStyle}
+            filteredDestinations={filteredDestinations}
+            searchActive={searchQuery.trim().length > 0 || categoryFilter !== "All"}
+          />
+        </MapErrorBoundary>
       </div>
 
       {/* ── Top navigation bar ── */}

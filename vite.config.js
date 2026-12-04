@@ -4,6 +4,12 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: {
+    target: "es2022",
+  },
+  worker: {
+    format: "es",
+  },
   optimizeDeps: {
     exclude: ["maplibre-gl"],
   },

@@ -1,10 +1,20 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import * as maplibregl from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { LocateFixed, Loader2, Plus, Minus } from 'lucide-react';
 import MapLayerSwitcher from './MapLayerSwitcher';
 import { destinations as allDestinations } from '../../data/destinationsData';
 import provincesBundledUrl from '../../data/sriLankaProvinces.geojson?url';
 import districtsBundledUrl from '../../data/sriLankaDistricts.geojson?url';
+
+// Explicitly register MapLibre GL v6+ ESM worker URL so Vite bundles it into dist/assets in production.
+try {
+  if (maplibreWorkerUrl && typeof maplibregl.setWorkerUrl === 'function') {
+    maplibregl.setWorkerUrl(maplibreWorkerUrl);
+  }
+} catch (err) {
+  console.warn('[GoCeylon] MapLibre worker initialization warning:', err);
+}
 
 // Offline-safe fallback style (no external tiles) used if the remote basemap fails to load.
 const FALLBACK_STYLE = {
@@ -1020,10 +1030,13 @@ export default function SriLankaMap({
 
   // ─── Add all GeoJSON layers ──────────────────────────────────────────────
   const addLayers = useCallback(async (map) => {
+    if (!map || mapRef.current !== map || !map.isStyleLoaded()) return;
+
     // ── Province layers ─────────────────────────────────────────────────
     if (!map.getSource('provinces')) {
       try {
         const geojson = await loadProvinces();
+        if (mapRef.current !== map || !map.isStyleLoaded()) return;
         if (!map.getSource('provinces')) {
           map.addSource('provinces', { type: 'geojson', data: geojson });
         }
@@ -1179,9 +1192,11 @@ export default function SriLankaMap({
     }
 
     // ── District layers ─────────────────────────────────────────────────
+    if (mapRef.current !== map || !map.isStyleLoaded()) return;
     if (!map.getSource('districts')) {
       try {
         const geojson = await loadDistricts();
+        if (mapRef.current !== map || !map.isStyleLoaded()) return;
         if (!map.getSource('districts')) {
           map.addSource('districts', { type: 'geojson', data: geojson });
         }
@@ -1385,23 +1400,32 @@ export default function SriLankaMap({
   // ─── Render destination markers ──────────────────────────────────────────
   const renderMarkers = useCallback((map, currentStops = tripStops) => {
     clearMarkers();
+    if (!map || mapRef.current !== map) return;
     const dests = getVisibleDestinations(currentStops);
     if (dests.length === 0) return;
     ensurePulseCSS();
 
-    const compact = dests.length > 14;
-    const tooltip = new maplibregl.Popup({
-      closeButton: false,
-      closeOnClick: false,
-      offset: compact ? 22 : 34,
-      className: 'dest-tooltip pin-popup',
-      maxWidth: '320px',
-    });
-    tooltipRef.current = tooltip;
+    let tooltip = null;
+    try {
+      const compact = dests.length > 14;
+      tooltip = new maplibregl.Popup({
+        closeButton: false,
+        closeOnClick: false,
+        offset: compact ? 22 : 34,
+        className: 'dest-tooltip pin-popup',
+        maxWidth: '320px',
+      });
+      tooltipRef.current = tooltip;
+    } catch (err) {
+      console.warn('[GoCeylon] Tooltip init warning:', err);
+      return;
+    }
 
+    const compact = dests.length > 14;
     const stops = currentStops || [];
 
     dests.forEach((dest) => {
+      if (!dest || !Array.isArray(dest.coordinates) || dest.coordinates.length < 2) return;
       const isSurfing =
         dest.subcategory === 'Surfing' ||
         dest.tags?.includes('surfing') ||
@@ -1548,10 +1572,14 @@ export default function SriLankaMap({
         onDestinationClick?.(dest);
       });
 
-      const marker = new maplibregl.Marker({ element: rootEl, anchor: 'center' })
-        .setLngLat(dest.coordinates)
-        .addTo(map);
-      markersRef.current.push(marker);
+      try {
+        const marker = new maplibregl.Marker({ element: rootEl, anchor: 'center' })
+          .setLngLat(dest.coordinates)
+          .addTo(map);
+        markersRef.current.push(marker);
+      } catch (err) {
+        console.warn('[GoCeylon] Marker attach warning:', err);
+      }
     });
 
     // Apply zoom-responsive scaling to newly added markers
@@ -1560,78 +1588,79 @@ export default function SriLankaMap({
 
   // ─── Ensure route GeoJSON source and layers exist ────────────────────────
   const ensureRouteLayers = useCallback((map) => {
-    if (!map.getSource('trip-route')) {
-      map.addSource('trip-route', {
-        type: 'geojson',
-        data: { type: 'FeatureCollection', features: [] },
-      });
-    }
-
-    // 1. Subtle Ambient Blue Glow: ensures crisp contrast on the dark obsidian map
-    if (!map.getLayer('trip-route-glow')) {
-      map.addLayer({
-        id: 'trip-route-glow',
-        type: 'line',
-        source: 'trip-route',
-        layout: {
-          'line-cap': 'round',
-          'line-join': 'round',
-          'visibility': isRouteVisibleRef.current ? 'visible' : 'none',
-        },
-        paint: {
-          'line-color': '#4f46e5',
-          'line-width': 11,
-          'line-opacity': 0.28,
-          'line-blur': 3,
-        },
-      });
-    }
-
-    // 2. Sharp Dark-Navy Border Casing
-    if (!map.getLayer('trip-route-casing')) {
-      map.addLayer({
-        id: 'trip-route-casing',
-        type: 'line',
-        source: 'trip-route',
-        layout: {
-          'line-cap': 'round',
-          'line-join': 'round',
-          'visibility': isRouteVisibleRef.current ? 'visible' : 'none',
-        },
-        paint: {
-          'line-color': '#090624',
-          'line-width': 7.5,
-          'line-opacity': 0.95,
-        },
-      });
-    }
-
-    // 3. Vibrant Electric Royal-Blue Core Line
-    if (!map.getLayer('trip-route-line')) {
-      map.addLayer({
-        id: 'trip-route-line',
-        type: 'line',
-        source: 'trip-route',
-        layout: {
-          'line-cap': 'round',
-          'line-join': 'round',
-          'visibility': isRouteVisibleRef.current ? 'visible' : 'none',
-        },
-        paint: {
-          'line-color': '#3b1ef6',
-          'line-width': 4.5,
-          'line-opacity': 1,
-        },
-      });
-    }
-
-    // Move layers in bottom-to-top order so they are placed cleanly ABOVE all province/district borders
+    if (!map || !map.isStyleLoaded()) return;
     try {
+      if (!map.getSource('trip-route')) {
+        map.addSource('trip-route', {
+          type: 'geojson',
+          data: { type: 'FeatureCollection', features: [] },
+        });
+      }
+
+      // 1. Subtle Ambient Blue Glow: ensures crisp contrast on the dark obsidian map
+      if (!map.getLayer('trip-route-glow')) {
+        map.addLayer({
+          id: 'trip-route-glow',
+          type: 'line',
+          source: 'trip-route',
+          layout: {
+            'line-cap': 'round',
+            'line-join': 'round',
+            'visibility': isRouteVisibleRef.current ? 'visible' : 'none',
+          },
+          paint: {
+            'line-color': '#4f46e5',
+            'line-width': 11,
+            'line-opacity': 0.28,
+            'line-blur': 3,
+          },
+        });
+      }
+
+      // 2. Sharp Dark-Navy Border Casing
+      if (!map.getLayer('trip-route-casing')) {
+        map.addLayer({
+          id: 'trip-route-casing',
+          type: 'line',
+          source: 'trip-route',
+          layout: {
+            'line-cap': 'round',
+            'line-join': 'round',
+            'visibility': isRouteVisibleRef.current ? 'visible' : 'none',
+          },
+          paint: {
+            'line-color': '#090624',
+            'line-width': 7.5,
+            'line-opacity': 0.95,
+          },
+        });
+      }
+
+      // 3. Vibrant Electric Royal-Blue Core Line
+      if (!map.getLayer('trip-route-line')) {
+        map.addLayer({
+          id: 'trip-route-line',
+          type: 'line',
+          source: 'trip-route',
+          layout: {
+            'line-cap': 'round',
+            'line-join': 'round',
+            'visibility': isRouteVisibleRef.current ? 'visible' : 'none',
+          },
+          paint: {
+            'line-color': '#3b1ef6',
+            'line-width': 4.5,
+            'line-opacity': 1,
+          },
+        });
+      }
+
+      // Move layers in bottom-to-top order so they are placed cleanly ABOVE all province/district borders
       if (map.getLayer('trip-route-glow')) map.moveLayer('trip-route-glow');
       if (map.getLayer('trip-route-casing')) map.moveLayer('trip-route-casing');
       if (map.getLayer('trip-route-line')) map.moveLayer('trip-route-line');
-    } catch {
-      // safe fallback
+    } catch (err) {
+      console.warn('[GoCeylon] Route layer setup warning:', err);
     }
   }, []);
 
@@ -1639,118 +1668,135 @@ export default function SriLankaMap({
   const updateRoute = useCallback((map) => {
     if (!map || !map.isStyleLoaded()) return;
 
-    // Clean legacy layer IDs if any
-    if (map.getLayer('route-line-glow')) map.removeLayer('route-line-glow');
-    if (map.getLayer('route-line')) map.removeLayer('route-line');
-    if (map.getSource('route')) map.removeSource('route');
+    try {
+      // Clean legacy layer IDs if any
+      if (map.getLayer('route-line-glow')) map.removeLayer('route-line-glow');
+      if (map.getLayer('route-line')) map.removeLayer('route-line');
+      if (map.getSource('route')) map.removeSource('route');
 
-    ensureRouteLayers(map);
+      ensureRouteLayers(map);
 
-    const route = tripRouteRef.current;
-    const isVisible = isRouteVisibleRef.current;
-    const hasRoute = isVisible && Array.isArray(route) && route.length >= 2;
+      const route = tripRouteRef.current;
+      const isVisible = isRouteVisibleRef.current;
+      const hasRoute = isVisible && Array.isArray(route) && route.length >= 2;
 
-    const routeGeoJson = hasRoute
-      ? {
-          type: 'Feature',
-          geometry: { type: 'LineString', coordinates: route },
-          properties: {},
-        }
-      : { type: 'FeatureCollection', features: [] };
+      const routeGeoJson = hasRoute
+        ? {
+            type: 'Feature',
+            geometry: { type: 'LineString', coordinates: route },
+            properties: {},
+          }
+        : { type: 'FeatureCollection', features: [] };
 
-    const src = map.getSource('trip-route');
-    if (src) {
-      src.setData(routeGeoJson);
-    }
+      const src = map.getSource('trip-route');
+      if (src) {
+        src.setData(routeGeoJson);
+      }
 
-    const visibilityValue = hasRoute ? 'visible' : 'none';
-    if (map.getLayer('trip-route-glow')) {
-      map.setLayoutProperty('trip-route-glow', 'visibility', visibilityValue);
-    }
-    if (map.getLayer('trip-route-casing')) {
-      map.setLayoutProperty('trip-route-casing', 'visibility', visibilityValue);
-    }
-    if (map.getLayer('trip-route-line')) {
-      map.setLayoutProperty('trip-route-line', 'visibility', visibilityValue);
+      const visibilityValue = hasRoute ? 'visible' : 'none';
+      if (map.getLayer('trip-route-glow')) {
+        map.setLayoutProperty('trip-route-glow', 'visibility', visibilityValue);
+      }
+      if (map.getLayer('trip-route-casing')) {
+        map.setLayoutProperty('trip-route-casing', 'visibility', visibilityValue);
+      }
+      if (map.getLayer('trip-route-line')) {
+        map.setLayoutProperty('trip-route-line', 'visibility', visibilityValue);
+      }
+    } catch (err) {
+      console.warn('[GoCeylon] Route update warning:', err);
     }
   }, [ensureRouteLayers]);
 
   // ─── Refresh dynamic paint/filter on existing layers ─────────────────────
   const refreshLayers = useCallback((map) => {
-    if (!map.isStyleLoaded()) return;
+    if (!map || !map.isStyleLoaded()) return;
 
-    const hasSelectedProvince = !!selectedProvinceRef.current;
-    const normProv = normalizeProvinceName(selectedProvinceRef.current);
-    const provHighlightFilter = getProvinceHighlightFilter(
-      selectedProvinceRef.current,
-      hoveredProvinceRef.current
-    );
-    const distHighlightFilter = hasSelectedProvince
-      ? getDistrictHighlightFilter(selectedDistrictRef.current, hoveredDistrictRef.current)
-      : ['==', '1', '0'];
-    const districtFilter = hasSelectedProvince && normProv && provinceToDistricts[normProv]
-      ? ['in', ['get', 'shapeName'], ['literal', provinceToDistricts[normProv]]]
-      : ['==', '1', '0'];
-    const districtVisibility = hasSelectedProvince ? 'visible' : 'none';
-
-    if (map.getLayer('provinces-fill')) {
-      map.setPaintProperty(
-        'provinces-fill',
-        'fill-opacity',
-        getProvinceHoverOpacity(hoveredProvinceRef.current)
+    try {
+      const hasSelectedProvince = !!selectedProvinceRef.current;
+      const normProv = normalizeProvinceName(selectedProvinceRef.current);
+      const provHighlightFilter = getProvinceHighlightFilter(
+        selectedProvinceRef.current,
+        hoveredProvinceRef.current
       );
-    }
-    if (map.getLayer('selected-province-border-glow')) {
-      map.setFilter('selected-province-border-glow', provHighlightFilter);
-    }
-    if (map.getLayer('selected-province-border')) {
-      map.setFilter('selected-province-border', provHighlightFilter);
-    }
+      const distHighlightFilter = hasSelectedProvince
+        ? getDistrictHighlightFilter(selectedDistrictRef.current, hoveredDistrictRef.current)
+        : ['==', '1', '0'];
+      const districtFilter = hasSelectedProvince && normProv && provinceToDistricts[normProv]
+        ? ['in', ['get', 'shapeName'], ['literal', provinceToDistricts[normProv]]]
+        : ['==', '1', '0'];
+      const districtVisibility = hasSelectedProvince ? 'visible' : 'none';
 
-    if (map.getLayer('districts-fill')) {
-      map.setLayoutProperty('districts-fill', 'visibility', districtVisibility);
-      map.setFilter('districts-fill', districtFilter);
-      map.setPaintProperty(
-        'districts-fill',
-        'fill-opacity',
-        hasSelectedProvince ? getDistrictHoverOpacity(hoveredDistrictRef.current) : 0
-      );
-    }
-    if (map.getLayer('districts-line')) {
-      map.setLayoutProperty('districts-line', 'visibility', districtVisibility);
-      map.setFilter('districts-line', districtFilter);
-    }
-    if (map.getLayer('selected-district-border-glow')) {
-      map.setLayoutProperty('selected-district-border-glow', 'visibility', districtVisibility);
-      map.setFilter('selected-district-border-glow', distHighlightFilter);
-    }
-    if (map.getLayer('selected-district-border')) {
-      map.setLayoutProperty('selected-district-border', 'visibility', districtVisibility);
-      map.setFilter('selected-district-border', distHighlightFilter);
+      if (map.getLayer('provinces-fill')) {
+        map.setPaintProperty(
+          'provinces-fill',
+          'fill-opacity',
+          getProvinceHoverOpacity(hoveredProvinceRef.current)
+        );
+      }
+      if (map.getLayer('selected-province-border-glow')) {
+        map.setFilter('selected-province-border-glow', provHighlightFilter);
+      }
+      if (map.getLayer('selected-province-border')) {
+        map.setFilter('selected-province-border', provHighlightFilter);
+      }
+
+      if (map.getLayer('districts-fill')) {
+        map.setLayoutProperty('districts-fill', 'visibility', districtVisibility);
+        map.setFilter('districts-fill', districtFilter);
+        map.setPaintProperty(
+          'districts-fill',
+          'fill-opacity',
+          hasSelectedProvince ? getDistrictHoverOpacity(hoveredDistrictRef.current) : 0
+        );
+      }
+      if (map.getLayer('districts-line')) {
+        map.setLayoutProperty('districts-line', 'visibility', districtVisibility);
+        map.setFilter('districts-line', districtFilter);
+      }
+      if (map.getLayer('selected-district-border-glow')) {
+        map.setLayoutProperty('selected-district-border-glow', 'visibility', districtVisibility);
+        map.setFilter('selected-district-border-glow', distHighlightFilter);
+      }
+      if (map.getLayer('selected-district-border')) {
+        map.setLayoutProperty('selected-district-border', 'visibility', districtVisibility);
+        map.setFilter('selected-district-border', distHighlightFilter);
+      }
+    } catch (err) {
+      console.warn('[GoCeylon] Layer refresh warning:', err);
     }
   }, []);
+
+  const appliedBasemapRef = useRef(basemapStyle);
 
   // ─── Map initialisation ───────────────────────────────────────────────────
   useEffect(() => {
     if (!mapContainerRef.current) return;
 
-    const map = new maplibregl.Map({
-      container: mapContainerRef.current,
-      style: BASEMAP_STYLES[basemapStyle] ?? BASEMAP_STYLES.dark,
-      center: [80.0, 13.5],
-      zoom: 2.35,
-      minZoom: 1.5,
-      pitch: 18,
-      bearing: 0,
-      dragRotate: true,
-      touchPitch: true,
-      projection: { type: 'globe' },
-      attributionControl: false,
-    });
+    let map;
+    try {
+      map = new maplibregl.Map({
+        container: mapContainerRef.current,
+        style: BASEMAP_STYLES[basemapStyle] ?? BASEMAP_STYLES.dark,
+        center: [80.0, 13.5],
+        zoom: 2.35,
+        minZoom: 1.5,
+        pitch: 18,
+        bearing: 0,
+        dragRotate: true,
+        touchPitch: true,
+        projection: { type: 'globe' },
+        attributionControl: false,
+      });
 
-    map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
+      map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
+    } catch (err) {
+      console.error('[GoCeylon] Failed to initialize MapLibre map:', err);
+      return;
+    }
 
     mapRef.current = map;
+    appliedBasemapRef.current = basemapStyle;
 
     // If the remote basemap style/tiles are blocked or unreachable, fall back to a local
     // style so provinces, districts and destination pins still render (instead of a black globe).
@@ -1762,20 +1808,28 @@ export default function SriLankaMap({
       if (isStyleFailure && !usedFallbackStyle && !map.getSource('provinces')) {
         usedFallbackStyle = true;
         console.warn('[GoCeylon] Basemap failed to load, using local fallback style.', e?.error?.message);
-        map.setStyle(FALLBACK_STYLE);
-        map.once('style.load', () => {
-          addLayers(map);
-          ensureRouteLayers(map);
-          renderMarkers(map);
-        });
+        try {
+          map.setStyle(FALLBACK_STYLE);
+          map.once('style.load', () => {
+            if (mapRef.current !== map) return;
+            isStyleLoadedRef.current = true;
+            addLayers(map);
+            ensureRouteLayers(map);
+            renderMarkers(map);
+          });
+        } catch (fallbackErr) {
+          console.warn('[GoCeylon] Fallback style warning:', fallbackErr);
+        }
       }
     });
 
     const handleStyleLoad = () => {
+      if (mapRef.current !== map) return;
       applyGlobeAndSky(map);
     };
 
     map.on('load', () => {
+      if (mapRef.current !== map) return;
       isStyleLoadedRef.current = true;
       applyGlobeAndSky(map);
       addLayers(map);
@@ -1797,36 +1851,44 @@ export default function SriLankaMap({
 
     const handleGeneralMapClick = (e) => {
       if (isHoveringMarkerRef.current || isHoveringPinRef.current) return;
-      if (selectedProvinceRef.current && map.getLayer('districts-fill')) {
-        const distFeatures = map.queryRenderedFeatures(e.point, { layers: ['districts-fill'] });
-        if (distFeatures.length > 0) {
-          const name = distFeatures[0]?.properties?.shapeName;
-          if (name) {
-            zoomToDistrict(name);
-            onDistrictClickRef.current?.(name);
-            return;
+      try {
+        if (selectedProvinceRef.current && map.getLayer('districts-fill')) {
+          const distFeatures = map.queryRenderedFeatures(e.point, { layers: ['districts-fill'] });
+          if (distFeatures.length > 0) {
+            const name = distFeatures[0]?.properties?.shapeName;
+            if (name) {
+              zoomToDistrict(name);
+              onDistrictClickRef.current?.(name);
+              return;
+            }
           }
         }
-      }
-      if (map.getLayer('provinces-fill')) {
-        const provFeatures = map.queryRenderedFeatures(e.point, { layers: ['provinces-fill'] });
-        if (provFeatures.length > 0) {
-          const name = provFeatures[0]?.properties?.shapeName;
-          if (name) {
-            zoomToProvince(name);
-            onProvinceClickRef.current?.(name);
+        if (map.getLayer('provinces-fill')) {
+          const provFeatures = map.queryRenderedFeatures(e.point, { layers: ['provinces-fill'] });
+          if (provFeatures.length > 0) {
+            const name = provFeatures[0]?.properties?.shapeName;
+            if (name) {
+              zoomToProvince(name);
+              onProvinceClickRef.current?.(name);
+            }
           }
         }
+      } catch (err) {
+        console.warn('[GoCeylon] Map click query warning:', err);
       }
     };
 
     map.on('click', handleGeneralMapClick);
 
     return () => {
-      map.off('style.load', handleStyleLoad);
-      map.off('zoom', updateMarkerScales);
-      map.off('mousemove', handleMouseMove);
-      map.off('click', handleGeneralMapClick);
+      try {
+        map.off('style.load', handleStyleLoad);
+        map.off('zoom', updateMarkerScales);
+        map.off('mousemove', handleMouseMove);
+        map.off('click', handleGeneralMapClick);
+      } catch {
+        // safe cleanup
+      }
       if (leaveProvinceTimeoutRef.current) {
         clearTimeout(leaveProvinceTimeoutRef.current);
         leaveProvinceTimeoutRef.current = null;
@@ -1844,31 +1906,43 @@ export default function SriLankaMap({
         navigator.geolocation.clearWatch(watchIdRef.current);
         watchIdRef.current = null;
       }
-      map.remove();
       mapRef.current = null;
       isStyleLoadedRef.current = false;
+      try {
+        map.remove();
+      } catch {
+        // safe cleanup
+      }
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // ─── Basemap style change ─────────────────────────────────────────────────
+  // ─── Basemap style change (runs ONLY when user switches basemap style) ────
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
+    if (appliedBasemapRef.current === basemapStyle) return;
+    appliedBasemapRef.current = basemapStyle;
+
     const newStyle = BASEMAP_STYLES[basemapStyle] ?? BASEMAP_STYLES.dark;
     isStyleLoadedRef.current = false;
-    map.setStyle(newStyle);
-    map.once('styledata', () => {
-      isStyleLoadedRef.current = true;
-      applyGlobeAndSky(map);
-      addLayers(map);
-      refreshLayers(map);
-      ensureRouteLayers(map);
-      updateRoute(map);
-      renderMarkers(map);
-      if (userLocationRef.current) {
-        updateOrCreateUserMarker(map, userLocationRef.current, 'You are here');
-      }
-    });
+    try {
+      map.setStyle(newStyle);
+      map.once('style.load', () => {
+        if (mapRef.current !== map) return;
+        isStyleLoadedRef.current = true;
+        applyGlobeAndSky(map);
+        addLayers(map);
+        refreshLayers(map);
+        ensureRouteLayers(map);
+        updateRoute(map);
+        renderMarkers(map);
+        if (userLocationRef.current) {
+          updateOrCreateUserMarker(map, userLocationRef.current, 'You are here');
+        }
+      });
+    } catch (err) {
+      console.warn('[GoCeylon] Basemap switch warning:', err);
+    }
   }, [basemapStyle]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ─── Reset to default Sri Lanka overview fallback ───

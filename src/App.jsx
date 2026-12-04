@@ -1,5 +1,6 @@
 import { useState, useCallback } from "react";
 import GoCeylon from "./components/GoCeylon";
+import MapErrorBoundary from "./components/map/MapErrorBoundary";
 
 export default function App() {
   const [includeReturn, setIncludeReturn] = useState(false);
@@ -57,24 +58,26 @@ export default function App() {
   }, []);
 
   return (
-    <GoCeylon
-      selectedProvince={selectedProvince}
-      onSelectProvince={handleProvinceSelect}
-      selectedDistrict={selectedDistrict}
-      onSelectDistrict={handleDistrictSelect}
-      cameraFocus={cameraFocus}
-      setCameraFocus={setCameraFocus}
-      onGlobeReset={handleGlobeReset}
-      isPanelCollapsed={isPanelCollapsed}
-      onTogglePanelCollapse={() => setIsPanelCollapsed((v) => !v)}
-      setIsPanelCollapsed={setIsPanelCollapsed}
-      includeReturn={includeReturn}
-      onToggleIncludeReturn={() => setIncludeReturn((v) => !v)}
-      tripStops={tripStops}
-      onAddToTrip={onAddToTrip}
-      onRemoveStop={onRemoveStop}
-      onReorderStops={onReorderStops}
-      onClearTrip={onClearTrip}
-    />
+    <MapErrorBoundary>
+      <GoCeylon
+        selectedProvince={selectedProvince}
+        onSelectProvince={handleProvinceSelect}
+        selectedDistrict={selectedDistrict}
+        onSelectDistrict={handleDistrictSelect}
+        cameraFocus={cameraFocus}
+        setCameraFocus={setCameraFocus}
+        onGlobeReset={handleGlobeReset}
+        isPanelCollapsed={isPanelCollapsed}
+        onTogglePanelCollapse={() => setIsPanelCollapsed((v) => !v)}
+        setIsPanelCollapsed={setIsPanelCollapsed}
+        includeReturn={includeReturn}
+        onToggleIncludeReturn={() => setIncludeReturn((v) => !v)}
+        tripStops={tripStops}
+        onAddToTrip={onAddToTrip}
+        onRemoveStop={onRemoveStop}
+        onReorderStops={onReorderStops}
+        onClearTrip={onClearTrip}
+      />
+    </MapErrorBoundary>
   );
 }

@@ -14,35 +14,6 @@ import northern from "./provinces/northern.js";
 import fetchedPhotos from "./fetchedDestinationPhotos.json" with { type: "json" };
 import enrichedAbout from "./enrichedAboutDescriptions.json" with { type: "json" };
 
-// ─── Local image overrides from /public/images/destinations/ ───────────
-const localOverrides = (() => {
-  const map = {};
-  if (typeof import.meta !== "undefined" && typeof import.meta.glob === "function") {
-    try {
-      const files = import.meta.glob(
-        [
-          "/public/images/destinations/**/*.{jpg,jpeg,png,webp,avif}",
-          "/public/images/destinations/*.{jpg,jpeg,png,webp,avif}",
-        ],
-        { eager: true, query: "?url", import: "default" }
-      );
-      for (const [filepath, url] of Object.entries(files)) {
-        const matchSubdir = filepath.match(/\/destinations\/([^/]+)\//);
-        const matchFile = filepath.match(/\/destinations\/([a-z0-9-]+?)(?:-\d+)?\.[a-z0-9]+$/i);
-        const id = matchSubdir ? matchSubdir[1] : (matchFile ? matchFile[1] : null);
-        if (id) {
-          if (!map[id]) map[id] = [];
-          const publicUrl = typeof url === "string" ? url.replace(/^\/public/, "") : filepath.replace(/^\/public/, "");
-          map[id].push(publicUrl);
-        }
-      }
-    } catch {
-      // safe fallback
-    }
-  }
-  return map;
-})();
-
 // ─── Verified Sri Lankan Category Fallback Covers ─────────────────────────────
 export const CATEGORY_FALLBACK_COVERS = {
   'Heritage': '/images/categories/heritage.jpg',
@@ -57,11 +28,13 @@ export const CATEGORY_FALLBACK_COVERS = {
 export const DEFAULT_FALLBACK_COVER = '/images/categories/heritage.jpg';
 
 function resolveImages(dest) {
-  const local = localOverrides[dest.id] || [];
   const fetched = fetchedPhotos[dest.id] || [];
+  const directLocal = Array.isArray(dest.images)
+    ? dest.images.filter((url) => typeof url === "string" && url.startsWith("/images/"))
+    : [];
 
-  // Priority: 1. Local overrides (/public/images/destinations/) -> 2. Verified authentic fetched photos
-  const combined = [...local, ...fetched].filter(Boolean);
+  // Use direct root-relative public URLs (/images/destinations/...) without bundling into dist/assets
+  const combined = [...fetched, ...directLocal].filter(Boolean);
   const unique = Array.from(new Set(combined));
   if (unique.length > 0) {
     return unique.slice(0, 3);
