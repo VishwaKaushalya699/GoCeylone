@@ -3,6 +3,15 @@ import * as maplibregl from 'maplibre-gl';
 import { LocateFixed, Loader2, Plus, Minus } from 'lucide-react';
 import MapLayerSwitcher from './MapLayerSwitcher';
 import { destinations as allDestinations } from '../../data/destinationsData';
+import provincesBundledUrl from '../../data/sriLankaProvinces.geojson?url';
+import districtsBundledUrl from '../../data/sriLankaDistricts.geojson?url';
+
+// Offline-safe fallback style (no external tiles) used if the remote basemap fails to load.
+const FALLBACK_STYLE = {
+  version: 8,
+  sources: {},
+  layers: [{ id: 'fallback-bg', type: 'background', paint: { 'background-color': '#0a1628' } }],
+};
 
 // ─── Basemap styles ───────────────────────────────────────────────────────────
 const BASEMAP_STYLES = {
@@ -460,18 +469,34 @@ function areaTooltipHtml(shapeName) {
 let provincesCache = null;
 let districtsCache = null;
 
+// Fetch GeoJSON from /public first, then fall back to the copy bundled by Vite.
+// Guards against Vercel returning index.html (SPA rewrite) instead of JSON.
+async function fetchGeoJson(primaryUrl, bundledUrl) {
+  for (const url of [primaryUrl, bundledUrl]) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (data && Array.isArray(data.features)) return data;
+    } catch {
+      // try next source
+    }
+  }
+  return { type: 'FeatureCollection', features: [] };
+}
+
 async function loadProvinces() {
   if (provincesCache) return provincesCache;
-  const res = await fetch('/data/sriLankaProvinces.geojson');
-  provincesCache = await res.json();
-  return provincesCache;
+  const data = await fetchGeoJson('/data/sriLankaProvinces.geojson', provincesBundledUrl);
+  if (data.features.length > 0) provincesCache = data;
+  return data;
 }
 
 async function loadDistricts() {
   if (districtsCache) return districtsCache;
-  const res = await fetch('/data/sriLankaDistricts.geojson');
-  districtsCache = await res.json();
-  return districtsCache;
+  const data = await fetchGeoJson('/data/sriLankaDistricts.geojson', districtsBundledUrl);
+  if (data.features.length > 0) districtsCache = data;
+  return data;
 }
 
 function getFeatureBounds(feature) {
@@ -1726,6 +1751,25 @@ export default function SriLankaMap({
     map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
 
     mapRef.current = map;
+
+    // If the remote basemap style/tiles are blocked or unreachable, fall back to a local
+    // style so provinces, districts and destination pins still render (instead of a black globe).
+    let usedFallbackStyle = false;
+    map.on('error', (e) => {
+      const status = e?.error?.status;
+      const url = String(e?.error?.url || e?.sourceId || '');
+      const isStyleFailure = !map.isStyleLoaded() && (!status || status >= 400) && /style|basemaps|arcgis/i.test(url + (e?.error?.message || ''));
+      if (isStyleFailure && !usedFallbackStyle && !map.getSource('provinces')) {
+        usedFallbackStyle = true;
+        console.warn('[GoCeylon] Basemap failed to load, using local fallback style.', e?.error?.message);
+        map.setStyle(FALLBACK_STYLE);
+        map.once('style.load', () => {
+          addLayers(map);
+          ensureRouteLayers(map);
+          renderMarkers(map);
+        });
+      }
+    });
 
     const handleStyleLoad = () => {
       applyGlobeAndSky(map);

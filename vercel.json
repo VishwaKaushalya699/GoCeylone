@@ -1,8 +1,8 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/"
+      "source": "/((?!data/|images/|assets/|logo\\.png|favicon\\.).*)",
+      "destination": "/index.html"
     }
   ]
 }
